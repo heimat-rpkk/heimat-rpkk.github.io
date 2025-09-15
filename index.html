@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Bingo</title>
+    <style>
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 600px; /* Aseta leveys rajoittamaan rivien määrää */
+      }
+
+      table {
+        border-collapse: collapse;
+        margin: 20px;
+        flex: 0 0 calc(50% - 40px); /* Varmistaa kaksi taulukkoa per rivi */
+      }
+      td {
+        width: 50px;
+        height: 50px;
+        border: 1px solid black;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .bingo-row {
+        background-color: red;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <script>
+        // Funktio, joka luo yhden bingolappunäkymän
+        function createBingoCard() {
+          let table = document.createElement("table");
+          let numbers = [];
+          for (let i = 1; i < 76; i++) numbers.push(i);
+
+          // Sekoitetaan numerot
+          for (let i = numbers.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+          }
+
+          // Luodaan bingolappunäkymä
+          let headerRow = document.createElement("tr");
+          headerRow.classList.add("bingo-row");
+          let headerCells = ["B", "I", "N", "G", "O"];
+          for (let i = 0; i < 5; i++) {
+            let cell = document.createElement("td");
+            cell.textContent = headerCells[i];
+            headerRow.appendChild(cell);
+          }
+          table.appendChild(headerRow);
+
+          // Varmistetaan, että kukin sarake sisältää uniikkeja numeroita
+          let bNumbers = [];
+          let iNumbers = [];
+          let nNumbers = [];
+          let gNumbers = [];
+          let oNumbers = [];
+
+          while (bNumbers.length < 5) {
+            let newNumber = Math.floor(Math.random() * 15) + 1;
+            if (!bNumbers.includes(newNumber)) {
+              bNumbers.push(newNumber);
+            }
+          }
+
+          while (iNumbers.length < 5) {
+            let newNumber = Math.floor(Math.random() * 15) + 16;
+            if (!iNumbers.includes(newNumber)) {
+              iNumbers.push(newNumber);
+            }
+          }
+
+          while (nNumbers.length < 5) {
+            let newNumber = Math.floor(Math.random() * 15) + 31;
+            if (!nNumbers.includes(newNumber)) {
+              nNumbers.push(newNumber);
+            }
+          }
+
+          while (gNumbers.length < 5) {
+            let newNumber = Math.floor(Math.random() * 15) + 46;
+            if (!gNumbers.includes(newNumber)) {
+              gNumbers.push(newNumber);
+            }
+          }
+
+          while (oNumbers.length < 5) {
+            let newNumber = Math.floor(Math.random() * 15) + 61;
+            if (!oNumbers.includes(newNumber)) {
+              oNumbers.push(newNumber);
+            }
+          }
+
+          for (let i = 0; i < 5; i++) {
+            let row = document.createElement("tr");
+            for (let j = 0; j < 5; j++) {
+              let cell = document.createElement("td");
+              switch (j) {
+                case 0:
+                  cell.textContent = bNumbers[i];
+                  break;
+                case 1:
+                  cell.textContent = iNumbers[i];
+                  break;
+                case 2:
+                  cell.textContent = nNumbers[i];
+                  break;
+                case 3:
+                  cell.textContent = gNumbers[i];
+                  break;
+                case 4:
+                  cell.textContent = oNumbers[i];
+                  break;
+              }
+              row.appendChild(cell);
+            }
+            table.appendChild(row);
+          }
+
+          return table;
+        }
+
+        // Luodaan neljä bingolappua
+        let bingoCards = [];
+        for (let i = 0; i < 4; i++) {
+          bingoCards.push(createBingoCard());
+        }
+
+        // Lisätään bingolappunäkymät HTML-tiedostoon
+        let container = document.createElement("div");
+        container.classList.add("container");
+        for (let i = 0; i < bingoCards.length; i++) {
+          container.appendChild(bingoCards[i]);
+        }
+        document.body.appendChild(container);
+      </script>
+    </div>
+  </body>
+</html>
